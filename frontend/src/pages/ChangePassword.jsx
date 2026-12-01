@@ -9,7 +9,6 @@ export default function ChangePassword() {
   const nav = useNavigate();
   const [form, setForm] = useState({ current: '', next: '', repeat: '' });
   const [error, setError] = useState(null);
-  const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!user) return <Navigate to="/login" replace />;
   const forced = user.mustChangePassword;
@@ -19,8 +18,11 @@ export default function ChangePassword() {
     setError(null);
     if (form.next !== form.repeat) { setError('The two new passwords do not match.'); return; }
     setBusy(true);
-    try { await changePassword(form.current, form.next); setDone(true); setForm({ current: '', next: '', repeat: '' }); }
-    catch (err) { setError(err.message); } finally { setBusy(false); }
+    try {
+      const u = await changePassword(form.current, form.next);
+      // straight into the app: administrators to the dashboard, field workers to the report form (as after sign-in)
+      nav(u.role === 'ADMIN' ? '/' : '/report', { replace: true });
+    } catch (err) { setError(err.message); setBusy(false); }
   };
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -35,7 +37,6 @@ export default function ChangePassword() {
             {forced ? 'Your account has a temporary password. Choose your own before continuing.' : 'At least 8 characters, different from the current one.'}
           </p>
           {error && <div className="err">{error}</div>}
-          {done && <div className="ok">Password changed.</div>}
           <div className="f"><label className="lbl" htmlFor="cp">Current password</label>
             <input id="cp" className="inp" type="password" autoComplete="current-password" required value={form.current} onChange={set('current')} /></div>
           <div className="f"><label className="lbl" htmlFor="np">New password</label>
@@ -43,9 +44,7 @@ export default function ChangePassword() {
           <div className="f"><label className="lbl" htmlFor="rp">Repeat new password</label>
             <input id="rp" className="inp" type="password" autoComplete="new-password" required minLength={8} maxLength={72} value={form.repeat} onChange={set('repeat')} /></div>
           <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
-            {done && !user.mustChangePassword
-              ? <button type="button" className="btn red" onClick={() => nav('/')}>Continue →</button>
-              : <button className="btn red" disabled={busy}>{busy ? 'Saving…' : 'Save password'}</button>}
+            <button className="btn red" disabled={busy}>{busy ? 'Saving…' : 'Save password'}</button>
             {forced
               ? <button type="button" className="btn ghost" onClick={() => { signOut(); nav('/login'); }}>Sign out</button>
               : <Link className="btn ghost" to="/">Cancel</Link>}
