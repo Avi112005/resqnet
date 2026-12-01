@@ -1,0 +1,10 @@
+{
+  "_comment": "Default recommendation parameters (report Table 4.2). The backend sends its own values from the database with every request; these are used only when a caller does not send them.",
+  "severity_multiplier": { "Low": 1.0, "Medium": 1.5, "High": 2.0 },
+  "resource_rates": {
+    "food_packets": { "rate": 1.0, "min": 0 },
+    "water_cans": { "rate": 0.2, "min": 0 },
+    "medical_kits": { "rate": 0.02, "min": 0 },
+    "rescue_personnel": { "rate": 0.01, "min": 2 }
+  }
+}

@@ -1,0 +1,47 @@
+# Render Blueprint: creates the AI service and the backend from this repository.
+# Render dashboard → New → Blueprint → pick the repository. Values marked sync: false are asked for once.
+services:
+  - type: web
+    name: resqnet-ai
+    runtime: docker
+    plan: free
+    rootDir: ai-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: AI_SERVICE_TOKEN       # shared secret: only the backend may call this service
+        generateValue: true
+      - key: REQUIRE_SECURE_CONFIG  # refuse to start without the token
+        value: "true"
+
+  - type: web
+    name: resqnet-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL            # Supabase session pooler, JDBC form (see DEPLOY.md)
+        sync: false
+      - key: DB_USER           # postgres.<project-ref>
+        sync: false
+      - key: DB_PASSWORD       # your Supabase database password
+        sync: false
+      - key: AI_URL            # https://resqnet-ai.onrender.com (the AI service's address)
+        sync: false
+      - key: CORS_ORIGINS      # your Vercel address, e.g. https://resqnet.vercel.app
+        sync: false
+      - key: ADMIN_PASSWORD    # first administrator's temporary password: your own, at least 8 characters
+        sync: false
+      - key: AI_SERVICE_TOKEN  # copied from the AI service automatically
+        fromService:
+          type: web
+          name: resqnet-ai
+          envVarKey: AI_SERVICE_TOKEN
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REQUIRE_SECURE_CONFIG   # refuse to start with missing or default secrets
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"

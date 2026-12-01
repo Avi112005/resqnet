@@ -1,0 +1,10 @@
+# Run without PostgreSQL:  mvnw spring-boot:run -Dspring-boot.run.profiles=h2
+# Data is kept in memory and reset on every restart.
+spring:
+  datasource:
+    url: jdbc:h2:mem:resqnet;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

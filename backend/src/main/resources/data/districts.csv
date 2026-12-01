@@ -1,0 +1,34 @@
+name,code,risk_score,grid_row,grid_col
+Kutch,KUT,5,1,1
+Banaskantha,BNK,3,1,2
+Patan,PTN,3,1,3
+Mehsana,MSN,2,1,4
+Sabarkantha,SBK,2,1,5
+Morbi,MRB,3,2,2
+Surendranagar,SNR,2,2,3
+Ahmedabad,AHM,3,2,4
+Gandhinagar,GNR,2,2,5
+Aravalli,ARV,2,2,6
+Mahisagar,MHS,2,2,7
+Devbhumi Dwarka,DWK,4,3,1
+Jamnagar,JAM,4,3,2
+Rajkot,RJK,2,3,3
+Botad,BTD,2,3,4
+Kheda,KHD,2,3,5
+Panchmahal,PNM,2,3,6
+Dahod,DHD,2,3,7
+Porbandar,PBR,4,4,1
+Junagadh,JUN,3,4,2
+Amreli,AMR,3,4,3
+Bhavnagar,BHV,3,4,4
+Anand,ANA,2,4,5
+Vadodara,VAD,4,4,6
+Chhota Udaipur,CHU,3,4,7
+Gir Somnath,GIR,4,5,2
+Bharuch,BHR,4,5,5
+Narmada,NRM,3,5,6
+Surat,SUR,3,6,4
+Tapi,TAP,3,6,5
+Navsari,NAV,3,6,6
+Dang,DNG,3,6,7
+Valsad,VLS,4,7,6

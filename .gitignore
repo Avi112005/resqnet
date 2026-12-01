@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+backend/target/
+__pycache__/
+*.pyc
+
+# local settings and secrets
+.env
+.env.local
+.idea/
+.vscode/
+
+# runtime model versions (the AI service recreates v1 from model/priority_model.pkl)
+ai-service/model/versions/
+ai-service/model/active.json

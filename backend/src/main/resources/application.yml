@@ -1,0 +1,45 @@
+server:
+  port: ${PORT:8080}          # hosting platforms such as Render set PORT
+  error:                      # never send internal details (stack traces, exception text) to clients
+    include-stacktrace: never
+    include-message: never
+    include-exception: false
+
+spring:
+  application:
+    name: resqnet-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/resqnet}
+    username: ${DB_USER:resqnet}
+    password: ${DB_PASSWORD:resqnet}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}   # small pool: free database plans limit connections
+  jpa:
+    hibernate:
+      ddl-auto: update        # creates/updates the tables
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+app:
+  jwt:
+    # HMAC-SHA256 signing key, at least 32 characters. There is deliberately no default: when JWT_SECRET is not
+    # set, a random key is generated at start-up (sign-ins then end at every restart).
+    secret: ${JWT_SECRET:}
+    expiry-hours: 8
+  ai:
+    url: ${AI_URL:http://localhost:5000}
+    token: ${AI_SERVICE_TOKEN:}   # shared secret with the AI service (sent as X-Service-Token)
+  cors:
+    origins: ${CORS_ORIGINS:http://localhost:5173}
+  # First administrator, created only when the users table is empty. The password is temporary: it must be
+  # changed at the first sign-in. The default below is for local development only.
+  initial-admin:
+    username: ${ADMIN_USERNAME:admin.vadodara}
+    password: ${ADMIN_PASSWORD:admin@123}
+    district: ${ADMIN_DISTRICT:Vadodara}
+  # Sample incidents, stock and allocations for demonstrations (empty database only). false = start empty.
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+  # true on the live site: refuse to start if JWT_SECRET, ADMIN_PASSWORD, AI_SERVICE_TOKEN or CORS_ORIGINS
+  # are missing or left at their development defaults (see StartupSecurityCheck).
+  require-secure-config: ${REQUIRE_SECURE_CONFIG:false}
